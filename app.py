@@ -1,24 +1,20 @@
 from flask import Flask
-from config import db, SQLALCHEMY_DATABASE_URI, DB_NAME, USERNAME, PASSWORD, HOST
-import pymysql
-import sqlalchemy
-from routes import bp
+from models import db
+from routes import main
+from config import Config
 
-def create_database_if_not_exists():
-    conn = pymysql.connect(host=HOST, user=USERNAME, password=PASSWORD)
-    cursor = conn.cursor()
-    cursor.execute(f"CREATE DATABASE IF NOT EXISTS {DB_NAME}")
-    conn.close()
+def create_app():
+    app = Flask(__name__)
+    app.config.from_object(Config)
+    db.init_app(app)
+    app.register_blueprint(main)
 
-app = Flask(__name__)
-app.config.from_object('config')
-create_database_if_not_exists()
-db.init_app(app)
+    with app.app_context():
+        db.create_all()  # creates SQLite DB locally or uses DATABASE_URL if set
 
-with app.app_context():
-    db.create_all()
+    return app
 
-app.register_blueprint(bp)
+app = create_app()
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     app.run(debug=True)

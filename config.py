@@ -1,11 +1,9 @@
-import pymysql
-pymysql.install_as_MySQLdb()
-from flask_sqlalchemy import SQLAlchemy
+import os
 
-USERNAME = 'root'
-PASSWORD = 'mysql'
-HOST = 'localhost'
-DB_NAME = 'product_catalog'
-SQLALCHEMY_DATABASE_URI = f"mysql+pymysql://{USERNAME}:{PASSWORD}@{HOST}/{DB_NAME}"
-SQLALCHEMY_TRACK_MODIFICATIONS = False
-db = SQLAlchemy()
+class Config:
+    SECRET_KEY = os.environ.get("SECRET_KEY", "mysecret")
+    SQLALCHEMY_DATABASE_URI = os.environ.get(
+        "DATABASE_URL",
+        "sqlite:///product_catalog.db"  # local fallback
+    )
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
