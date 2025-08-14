@@ -1,0 +1,18 @@
+<h1>Products</h1>
+<a href="{{ url_for('main.add') }}">Add Product</a> | 
+<a href="{{ url_for('main.in_stock') }}">View In Stock</a>
+<table border="1">
+<tr><th>Name</th><th>Price</th><th>In Stock</th><th>Description</th><th>Actions</th></tr>
+{% for p in products %}
+<tr>
+<td>{{ p.name }}</td>
+<td>{{ p.price }}</td>
+<td>{{ 'Yes' if p.in_stock else 'No' }}</td>
+<td>{{ p.description }}</td>
+<td>
+<a href="{{ url_for('main.edit', id=p.id) }}">Edit</a>
+<a href="{{ url_for('main.delete', id=p.id) }}">Delete</a>
+</td>
+</tr>
+{% endfor %}
+</table>
